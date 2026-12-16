@@ -40,6 +40,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8001D274` | `DrawSectionPlay` | `func_8001D274` | `titles/spyro3/core/draw_section.cpp` |  |
 | `0x8001E460` | `DrawSectionFactsDispatcher` | `func_8001E460` | `titles/spyro3/core/draw_section.h` |  |
 | `0x8001FF44` | `CinematicLetterboxEntry` | `func_8001FF44` | `titles/spyro3/render/render_facts.h` |  |
+| `0x800202DC` | `DrawText` | `func_800202DC` | `titles/spyro3/core/continue_menu.cpp` | text drawer (string, centre x, y, 2 plain or 3 lit) |
 | `0x80022378` | `TerrainFactsEntry` | `func_80022378` | `titles/spyro3/render/render_facts.h` |  |
 | `0x800289C8` | `IconEmitter` | `func_800289C8` | `titles/spyro3/render/hud_anchor.h` |  |
 | `0x800291B8` | `ValueEmitter` | `func_800291B8` | `titles/spyro3/render/hud_anchor.h` |  |
@@ -56,6 +57,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80030478` | `MobyFactsEntry` | `func_80030478` | `titles/spyro3/render/render_facts.h` |  |
 | `0x80031124` | `RenderFactsMobyDrawerEntry` | `func_80031124` | `titles/spyro3/render/render_facts.h` | jal at 8001EC8C; its translation is the entry's centre, loaded at 800311C8. |
 | `0x80033C5C` | `RenderFactsMobyDeferredEntry` | `func_80033C5C` | `titles/spyro3/render/render_facts.h` | The walk's deferred buffer's drawer, the object pass's third call (8001EC94). |
+| `0x8003BB50` | `PlayUiSound` | `func_8003BB50` | `titles/spyro3/core/continue_menu.cpp` | UI sound (sound, 0, 0x80); the menus take the sound from the table 0x8006C654 |
 | `0x8003CDA0` | `SpyroDrawerEntry` | `func_8003CDA0` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8004E664` | `DrawSectionFactsFlatten` | `func_8004E664` | `titles/spyro3/core/draw_section.h` |  |
 | `0x8004E758` | `RenderFactsOverlayLinkEntry` | `func_8004E758` | `titles/spyro3/render/render_facts.h` |  |
@@ -92,6 +94,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x800674AC` | `g_AcrossTable` | `D_800674AC` | `titles/spyro3/render/hud_slide.cpp` | the digits' x arm reads its bytes from here |
 | `0x800674E8` | `g_SlideTable` | `D_800674E8` | `titles/spyro3/render/hud_slide.cpp` | bytes, read at 0..0x3B by the icon |
 | `0x80069CF8` | `g_LevelNames` | `D_80069CF8` | `titles/spyro3/core/warp.cpp` |  |
+| `0x80069DE4` | `g_PauseItemStrings` | `D_80069DE4` | `titles/spyro3/core/continue_menu.cpp` | the pause menu item strings; +4 is "Continue" |
 | `0x8006B3D0` | `g_CdReadyCallbackPointer` | `D_8006B3D0` | `titles/spyro3/core/runtime.cpp` | libcd's CdReadyCallback word, defaulted by CdInit at 0x8005DB6C. |
 | `0x8006B480` | `g_VSyncQueryCounter` | `D_8006B480` | `titles/spyro3/core/boot_facts.h` | Negative VSync reads the libetc vblank count at 0x8006B480 (docs/issues/0160). |
 | `0x8006C4F8` | `g_SceneStep` | `D_8006C4F8` | `titles/spyro3/core/draw_section.cpp` | state 0xD draws the pass unless it is 2 |
@@ -105,6 +108,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8006C638` | `g_RenderGlobalsOverlayPair` | `D_8006C638` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006C644` | `g_SkyWaveTick` | `D_8006C644` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006C64C` | `g_CinematicLetterboxHeight` | `D_8006C64C` | `titles/spyro3/render/render_facts.h` |  |
+| `0x8006C654` | `g_UiSoundTable` | `D_8006C654` | `titles/spyro3/core/continue_menu.cpp` | pointer to the UI sound ids: +0x16 confirm, +0x17 back, +0x18 move |
 | `0x8006C65C` | `g_DrawSectionSparx` | `D_8006C65C` | `titles/spyro3/core/draw_section.cpp` | Sparx's record, 0 while he is absent |
 | `0x8006C664` | `g_DrawSectionFactsPrimitiveCursor` | `D_8006C664` | `titles/spyro3/core/draw_section.h` |  |
 | `0x8006C668` | `g_DrawSectionFactsScratchEnd` | `D_8006C668` | `titles/spyro3/core/draw_section.h` |  |
@@ -135,6 +139,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8006E33C` | `g_RenderFactsMobyDeferredFogColour` | `D_8006E33C` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006E388` | `g_MobyFactsExitV0` | `D_8006E388` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006E390` | `g_MobyFactsCloseCursorHome` | `-` | `titles/spyro3/render/render_facts.h` |  |
+| `0x8006E53C` | `g_PadPressed` | `D_8006E53C` | `titles/spyro3/core/continue_menu.cpp` | pad buttons pressed this frame |
 | `0x8006E588` | `g_TerrainFactsFoggedColours` | `D_8006E588` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006EDA0` | `g_SkyWaveWave` | `D_8006EDA0` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006EE2C` | `g_MobyFactsMeshSlotTable` | `D_8006EDB8` | `titles/spyro3/render/render_facts.h` |  |
@@ -150,6 +155,10 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x800719CC` | `g_FirstDigit` | `D_800719CC` | `titles/spyro3/render/hud_slide.cpp` | halfword: the image of digit 0 |
 | `0x80072330` | `g_RenderGlobalsVisibilityGroups` | `D_80072330` | `titles/spyro3/render/render_facts.h` |  |
 | `0x80072430` | `g_DrawMotionBeams` | `D_80072430` | `titles/spyro3/render/render_facts.h` |  |
+| `0x800725B8` | `g_SessionFile` | `D_800725B8` | `titles/spyro3/core/continue_menu.cpp` | a save file is in use (port 0x800725BC, slot 0x800725C0, the slot's first word 0x800725C4); the loading screens autosave it |
+| `0x800725E0` | `g_CardPort` | `D_800725E0` | `titles/spyro3/core/continue_menu.cpp` | the card port the front end and the save routines use |
+| `0x800725E4` | `g_SessionSlot` | `D_800725E4` | `titles/spyro3/core/continue_menu.cpp` | the save slot in use; every save writes it to file header byte 0x203, the front end reads it back as the newest slot |
+| `0x800725E8` | `g_SkipAutosave` | `D_800725E8` | `titles/spyro3/core/continue_menu.cpp` | skip the loading screens' autosave once (set by a load or a new game) |
 
 ## Code sites
 
@@ -170,7 +179,20 @@ Addresses in the WAD overlay range; they need the overlay's own config before th
 |---|---|---|---|
 | `0x80074380` | `StateHook` | `titles/spyro3/core/draw_section.cpp` |  |
 | `0x80074488` | `SceneHook` | `titles/spyro3/core/draw_section.cpp` |  |
+| `0x8007566C` | `TitleFrontEndUpdate` | `titles/spyro3/core/continue_menu.cpp` | boot overlay: the front end's screen machine; screen 0xB reads the file, 0xC Load Game / New Game, 0x11 the load picker, 0x12 the load |
 | `0x80076FA6` | `SecondEnd` | `titles/spyro3/core/loader_checksum.cpp` |  |
+| `0x80077438` | `LoadingAutosave` | `titles/spyro3/core/continue_menu.cpp` | loading overlay: the autosave of the session slot on a level load |
+| `0x80077C94` | `OptionsSaveSlot` | `titles/spyro3/core/continue_menu.cpp` | options overlay: save routine, as TitleSaveNewGame (step byte 0x8007AFB6) |
+| `0x80077CFC` | `TitleFrontEndDraw` | `titles/spyro3/core/continue_menu.cpp` | boot overlay: the front end's draw, one case per screen |
+| `0x80079240` | `LoadingSaveSlot` | `titles/spyro3/core/continue_menu.cpp` | loading overlay: save routine, as TitleSaveNewGame (step byte 0x8007B956) |
+| `0x8007928C` | `SaveSlotCompletion` | `titles/spyro3/core/continue_menu.cpp` | boot overlay: a slot's completion percent, -1 while its byte 8 is zero (empty) |
+| `0x800793C8` | `TitleSaveNewGame` | `titles/spyro3/core/continue_menu.cpp` | boot overlay: save routine (header, slot, read back, verify; step 5 once verified) |
+| `0x8007AB24` | `TitleSlotPanels` | `titles/spyro3/core/continue_menu.cpp` | boot overlay: the three slot panels (lit slot or -1, y) |
 | `0x8007B6E4` | `LoaderChecksumDone` | `titles/spyro3/core/loader_checksum.cpp` |  |
 | `0x8007F12C` | `TitleState` | `titles/spyro3/core/boot_facts.h` | Title image data, resident whenever the game state is the title's: the state byte and its step byte. State 1 runs the Insomniac credit at step 0 and holds the finished logo while "press start" waits at step 1. |
+| `0x8007F12D` | `TitleStateSeen` | `titles/spyro3/core/continue_menu.cpp` | the screen the last front-end update ended on |
 | `0x8007F12E` | `TitleStep` | `titles/spyro3/core/boot_facts.h` |  |
+| `0x8007F130` | `TitleChoice` | `titles/spyro3/core/continue_menu.cpp` | the option the front end's screen has chosen |
+| `0x8007F134` | `TitleStepFrames` | `titles/spyro3/core/continue_menu.cpp` | frames on this step; the blink |
+| `0x8007F354` | `g_TitleGameHeader` | `titles/spyro3/core/continue_menu.cpp` | the card file's game header (offset 0x200, 0x80 bytes); byte 3 is the newest slot |
+| `0x8007F3D4` | `g_TitleSlotImages` | `titles/spyro3/core/continue_menu.cpp` | the card file's three 0x900-byte slots (offset 0x280) |
