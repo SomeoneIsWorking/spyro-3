@@ -156,6 +156,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80072330` | `g_RenderGlobalsVisibilityGroups` | `D_80072330` | `titles/spyro3/render/render_facts.h` |  |
 | `0x80072430` | `g_DrawMotionBeams` | `D_80072430` | `titles/spyro3/render/render_facts.h` |  |
 | `0x800725B8` | `g_SessionFile` | `D_800725B8` | `titles/spyro3/core/continue_menu.cpp` | a save file is in use (port 0x800725BC, slot 0x800725C0, the slot's first word 0x800725C4); the loading screens autosave it |
+| `0x800725D4` | `g_CardFormatted` | `D_800725D4` | `titles/spyro3/core/save_screens.cpp` | by port: the card is formatted |
 | `0x800725E0` | `g_CardPort` | `D_800725E0` | `titles/spyro3/core/continue_menu.cpp` | the card port the front end and the save routines use |
 | `0x800725E4` | `g_SessionSlot` | `D_800725E4` | `titles/spyro3/core/continue_menu.cpp` | the save slot in use; every save writes it to file header byte 0x203, the front end reads it back as the newest slot |
 | `0x800725E8` | `g_SkipAutosave` | `D_800725E8` | `titles/spyro3/core/continue_menu.cpp` | skip the loading screens' autosave once (set by a load or a new game) |
@@ -189,6 +190,7 @@ Addresses in the WAD overlay range; they need the overlay's own config before th
 | `0x800793C8` | `TitleSaveNewGame` | `titles/spyro3/core/continue_menu.cpp` | boot overlay: save routine (header, slot, read back, verify; step 5 once verified) |
 | `0x8007AB24` | `TitleSlotPanels` | `titles/spyro3/core/continue_menu.cpp` | boot overlay: the three slot panels (lit slot or -1, y) |
 | `0x8007B6E4` | `LoaderChecksumDone` | `titles/spyro3/core/loader_checksum.cpp` |  |
+| `0x8007D218` | `MemCardSync` | `titles/spyro3/core/continue_menu.cpp` | boot overlay, libmcrd: (mode 0 waits, *command, *result); 1 finished, 0 running, -1 idle; the port of the last probe is at 0x80080F24 |
 | `0x8007F12C` | `TitleState` | `titles/spyro3/core/boot_facts.h` | Title image data, resident whenever the game state is the title's: the state byte and its step byte. State 1 runs the Insomniac credit at step 0 and holds the finished logo while "press start" waits at step 1. |
 | `0x8007F12D` | `TitleStateSeen` | `titles/spyro3/core/continue_menu.cpp` | the screen the last front-end update ended on |
 | `0x8007F12E` | `TitleStep` | `titles/spyro3/core/boot_facts.h` |  |
