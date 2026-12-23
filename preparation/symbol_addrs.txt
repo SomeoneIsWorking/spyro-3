@@ -148,3 +148,5 @@ g_SessionFile = 0x800725B8;
 g_CardPort = 0x800725E0;
 g_SessionSlot = 0x800725E4;
 g_SkipAutosave = 0x800725E8;
+DeathFadeEnd = 0x800498C0; // type:func
+g_Lives = 0x8006C784;

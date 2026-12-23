@@ -59,6 +59,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80033C5C` | `RenderFactsMobyDeferredEntry` | `func_80033C5C` | `titles/spyro3/render/render_facts.h` | The walk's deferred buffer's drawer, the object pass's third call (8001EC94). |
 | `0x8003BB50` | `PlayUiSound` | `func_8003BB50` | `titles/spyro3/core/continue_menu.cpp` | UI sound (sound, 0, 0x80); the menus take the sound from the table 0x8006C654 |
 | `0x8003CDA0` | `SpyroDrawerEntry` | `func_8003CDA0` | `titles/spyro3/render/render_facts.h` |  |
+| `0x800498C0` | `DeathFadeEnd` | `func_800498C0` | `titles/spyro3/core/runtime.cpp` | The end of a death's or level warp's fade: with the health below 0 it takes a life and starts the respawn, or the game over below 0 lives. |
 | `0x8004E664` | `DrawSectionFactsFlatten` | `func_8004E664` | `titles/spyro3/core/draw_section.h` |  |
 | `0x8004E758` | `RenderFactsOverlayLinkEntry` | `func_8004E758` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8004E7AC` | `ClearScratch` | `func_8004E7AC` | `titles/spyro3/core/draw_section.cpp` | (address, 0, words) |
@@ -116,6 +117,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8006C6B4` | `g_LoaderChecksumSum` | `D_8006C6B4` | `titles/spyro3/core/loader_checksum.cpp` |  |
 | `0x8006C6B8` | `g_LoaderChecksumCursor` | `D_8006C6B8` | `titles/spyro3/core/loader_checksum.cpp` |  |
 | `0x8006C718` | `g_DrawSectionFactsGate` | `D_8006C718` | `titles/spyro3/core/draw_section.h` |  |
+| `0x8006C784` | `g_Lives` | `D_8006C784` | `titles/spyro3/core/runtime.cpp` | The lives left. |
 | `0x8006C788` | `g_GlyphImages` | `D_8006C788` | `titles/spyro3/render/hud_slide.cpp` | word: 8-byte glyph images |
 | `0x8006C7D4` | `g_DrawSectionFactsBinMark` | `D_8006C7D4` | `titles/spyro3/core/draw_section.h` |  |
 | `0x8006C7DC` | `g_DrawSectionFactsScratchSize` | `D_8006C7DC` | `titles/spyro3/core/draw_section.h` |  |
