@@ -171,3 +171,4 @@ g_PauseKind = 0x80070148;
 PlayMenuSelectSound = 0x8002A6E4; // type:func
 g_PauseTextContinue = 0x80069DE8;
 g_PauseTextOptions = 0x80069DF4;
+PauseEnterOptions = 0x80056CF0; // type:func

@@ -70,6 +70,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80053F50` | `LevelExit` | `func_80053F50` | `titles/spyro3/core/warp.cpp` | The portal entry: an index enters that portal's level; -1 leaves for this level's portal in its homeworld, as the pause menu's Exit Level calls it at 0x80058378. |
 | `0x80056434` | `DrawMotionAllocator` | `func_80056434` | `titles/spyro3/render/render_facts.h` |  |
 | `0x800565A0` | `PauseChoosePage` | `func_800565A0` | `titles/spyro3/core/game_options.cpp` | picks the pause menu's page as it opens |
+| `0x80056CF0` | `PauseEnterOptions` | `func_80056CF0` | `titles/spyro3/core/game_options.cpp` | puts the options overlay it read in the place of the level's |
 | `0x80057340` | `PauseMenuInput` | `func_80057340` | `titles/spyro3/core/game_options.cpp` | the pause menu's input |
 | `0x800584BC` | `WarpToLevel` | `func_800584BC` | `titles/spyro3/core/warp.cpp` |  |
 | `0x80065C28` | `g_TerrainFactsQuadCells` | `D_80065C28` | `titles/spyro3/render/render_facts.h` |  |
