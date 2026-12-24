@@ -34,6 +34,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 
 | address | added as | was | port file | meaning |
 |---|---|---|---|---|
+| `0x800142AC` | `ApplyCameraOption` | `func_800142AC` | `titles/spyro3/core/game_options.cpp` | sets the camera's axis word from the option |
 | `0x80017B7C` | `Effect` | `func_80017B7C` | `titles/spyro3/core/runtime.h` |  |
 | `0x8001C368` | `SkyFactsEntry` | `func_8001C368` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8001C8C8` | `SkyWaveConsumer` | `func_8001C8C8` | `titles/spyro3/render/render_facts.h` |  |
@@ -41,6 +42,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8001E460` | `DrawSectionFactsDispatcher` | `func_8001E460` | `titles/spyro3/core/draw_section.h` |  |
 | `0x8001FF44` | `CinematicLetterboxEntry` | `func_8001FF44` | `titles/spyro3/render/render_facts.h` |  |
 | `0x800202DC` | `DrawText` | `func_800202DC` | `titles/spyro3/core/continue_menu.cpp` | text drawer (string, centre x, y, 2 plain or 3 lit) |
+| `0x80020530` | `DrawPausePage` | `func_80020530` | `titles/spyro3/core/game_options.cpp` | (the page's items) the box and its rows |
 | `0x80022378` | `TerrainFactsEntry` | `func_80022378` | `titles/spyro3/render/render_facts.h` |  |
 | `0x800289C8` | `IconEmitter` | `func_800289C8` | `titles/spyro3/render/hud_anchor.h` |  |
 | `0x800291B8` | `ValueEmitter` | `func_800291B8` | `titles/spyro3/render/hud_anchor.h` |  |
@@ -48,6 +50,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80029708` | `SlideStep` | `func_80029708` | `titles/spyro3/render/hud_slide.h` |  |
 | `0x80029904` | `CounterDrawer` | `func_80029904` | `titles/spyro3/render/hud_anchor.h` | The two widget drawers FUN_800285A4 registers, and the two emitters both of them draw through. |
 | `0x80029BB0` | `LivesDrawer` | `func_80029BB0` | `titles/spyro3/render/hud_anchor.h` |  |
+| `0x8002A6E4` | `PlayMenuSelectSound` | `func_8002A6E4` | `titles/spyro3/core/game_options.cpp` | the menus' confirm sound |
 | `0x8002AB38` | `BootPrefixFactsBootPrefix` | `func_8002AB38` | `titles/spyro3/core/boot_facts.h` |  |
 | `0x8002CA50` | `LoaderChecksumLoader` | `func_8002CA50` | `titles/spyro3/core/loader_checksum.cpp` |  |
 | `0x8002D0D8` | `TerrainFactsSectorVisibility` | `func_8002D0D8` | `titles/spyro3/render/render_facts.h` |  |
@@ -66,6 +69,8 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8004F178` | `DrawSectionFactsPositionCopy` | `func_8004F178` | `titles/spyro3/core/draw_section.h` |  |
 | `0x80053F50` | `LevelExit` | `func_80053F50` | `titles/spyro3/core/warp.cpp` | The portal entry: an index enters that portal's level; -1 leaves for this level's portal in its homeworld, as the pause menu's Exit Level calls it at 0x80058378. |
 | `0x80056434` | `DrawMotionAllocator` | `func_80056434` | `titles/spyro3/render/render_facts.h` |  |
+| `0x800565A0` | `PauseChoosePage` | `func_800565A0` | `titles/spyro3/core/game_options.cpp` | picks the pause menu's page as it opens |
+| `0x80057340` | `PauseMenuInput` | `func_80057340` | `titles/spyro3/core/game_options.cpp` | the pause menu's input |
 | `0x800584BC` | `WarpToLevel` | `func_800584BC` | `titles/spyro3/core/warp.cpp` |  |
 | `0x80065C28` | `g_TerrainFactsQuadCells` | `D_80065C28` | `titles/spyro3/render/render_facts.h` |  |
 | `0x80065C38` | `g_TerrainFactsQuadPieces` | `D_80065C38` | `titles/spyro3/render/render_facts.h` |  |
@@ -94,10 +99,16 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x800672F0` | `g_EggCounter` | `-` | `titles/spyro3/render/hud_anchor.h` |  |
 | `0x800674AC` | `g_AcrossTable` | `D_800674AC` | `titles/spyro3/render/hud_slide.cpp` | the digits' x arm reads its bytes from here |
 | `0x800674E8` | `g_SlideTable` | `D_800674E8` | `titles/spyro3/render/hud_slide.cpp` | bytes, read at 0..0x3B by the icon |
+| `0x80067570` | `g_PausePages` | `D_80067570` | `titles/spyro3/core/game_options.cpp` | pages of 12 bytes: the title, the items' numbers, 0xFF |
 | `0x80069CF8` | `g_LevelNames` | `D_80069CF8` | `titles/spyro3/core/warp.cpp` |  |
 | `0x80069DE4` | `g_PauseItemStrings` | `D_80069DE4` | `titles/spyro3/core/continue_menu.cpp` | the pause menu item strings; +4 is "Continue" |
+| `0x80069DE8` | `g_PauseTextContinue` | `D_80069DE8` | `titles/spyro3/core/title_menu_draw.cpp` | string pointer |
+| `0x80069DF4` | `g_PauseTextOptions` | `D_80069DF4` | `titles/spyro3/core/title_menu_draw.cpp` | string pointer |
 | `0x8006B3D0` | `g_CdReadyCallbackPointer` | `D_8006B3D0` | `titles/spyro3/core/runtime.cpp` | libcd's CdReadyCallback word, defaulted by CdInit at 0x8005DB6C. |
 | `0x8006B480` | `g_VSyncQueryCounter` | `D_8006B480` | `titles/spyro3/core/boot_facts.h` | Negative VSync reads the libetc vblank count at 0x8006B480 (docs/issues/0160). |
+| `0x8006C3F8` | `g_OptionSoundVolume` | `D_8006C3F8` | `titles/spyro3/core/game_options.cpp` | sound effects volume, 0 to 10 |
+| `0x8006C3FC` | `g_OptionMusicVolume` | `D_8006C3FC` | `titles/spyro3/core/game_options.cpp` | music volume, 0 to 10 |
+| `0x8006C400` | `g_OptionStereo` | `D_8006C400` | `titles/spyro3/core/game_options.cpp` | 1 stereo, 0 mono |
 | `0x8006C4F8` | `g_SceneStep` | `D_8006C4F8` | `titles/spyro3/core/draw_section.cpp` | state 0xD draws the pass unless it is 2 |
 | `0x8006C554` | `g_DrawMotionParticles` | `D_8006C554` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006C598` | `g_DrawSectionFade` | `D_8006C598` | `titles/spyro3/core/draw_section.cpp` |  |
@@ -119,6 +130,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8006C718` | `g_DrawSectionFactsGate` | `D_8006C718` | `titles/spyro3/core/draw_section.h` |  |
 | `0x8006C784` | `g_Lives` | `D_8006C784` | `titles/spyro3/core/runtime.cpp` | The lives left. |
 | `0x8006C788` | `g_GlyphImages` | `D_8006C788` | `titles/spyro3/render/hud_slide.cpp` | word: 8-byte glyph images |
+| `0x8006C7B0` | `g_OptionVoice` | `D_8006C7B0` | `titles/spyro3/core/game_options.cpp` | 1 spoken lines on |
 | `0x8006C7D4` | `g_DrawSectionFactsBinMark` | `D_8006C7D4` | `titles/spyro3/core/draw_section.h` |  |
 | `0x8006C7DC` | `g_DrawSectionFactsScratchSize` | `D_8006C7DC` | `titles/spyro3/core/draw_section.h` |  |
 | `0x8006D048` | `g_TerrainFactsSectorTable` | `D_8006D048` | `titles/spyro3/render/render_facts.h` |  |
@@ -141,14 +153,23 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x8006E33C` | `g_RenderFactsMobyDeferredFogColour` | `D_8006E33C` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006E388` | `g_MobyFactsExitV0` | `D_8006E388` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006E390` | `g_MobyFactsCloseCursorHome` | `-` | `titles/spyro3/render/render_facts.h` |  |
+| `0x8006E4AC` | `g_MusicLevel` | `D_8006E4AC` | `titles/spyro3/core/game_options.cpp` | the music volume scaled to the CD's level |
 | `0x8006E53C` | `g_PadPressed` | `D_8006E53C` | `titles/spyro3/core/continue_menu.cpp` | pad buttons pressed this frame |
 | `0x8006E588` | `g_TerrainFactsFoggedColours` | `D_8006E588` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006EDA0` | `g_SkyWaveWave` | `D_8006EDA0` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8006EE2C` | `g_MobyFactsMeshSlotTable` | `D_8006EDB8` | `titles/spyro3/render/render_facts.h` |  |
+| `0x8006FB92` | `g_OptionActiveCamera` | `D_8006FB92` | `titles/spyro3/core/game_options.cpp` | byte: 1 active, 0 passive |
+| `0x8006FB94` | `g_GameOver` | `D_8006FB94` | `titles/spyro3/core/game_options.cpp` | byte |
 | `0x8006FBAC` | `g_DrawMotionShadow` | `-` | `titles/spyro3/render/render_facts.h` |  |
+| `0x8006FBC4` | `g_LevelLoadFrames` | `D_8006FBC4` | `titles/spyro3/core/game_options.cpp` | frames in g_LevelLoadStep, the pause menu's too |
 | `0x8006FBC8` | `g_LevelLoadStep` | `D_8006FBC8` | `titles/spyro3/core/draw_section.cpp` |  |
+| `0x8006FBCC` | `g_PauseRow` | `D_8006FBCC` | `titles/spyro3/core/game_options.cpp` | chosen row of the page |
+| `0x8006FBD0` | `g_PausePage` | `D_8006FBD0` | `titles/spyro3/core/game_options.cpp` | page of the pause menu |
+| `0x8006FBD4` | `g_PauseStepFrames` | `D_8006FBD4` | `titles/spyro3/core/game_options.cpp` | frames on this step of the page |
 | `0x8006FC70` | `g_DrawSectionFactsBuffer1` | `D_8006FC70` | `titles/spyro3/core/draw_section.h` |  |
 | `0x80070134` | `g_SparxShown` | `D_80070134` | `titles/spyro3/core/draw_section.cpp` | byte |
+| `0x80070148` | `g_PauseKind` | `D_80070148` | `titles/spyro3/core/game_options.cpp` | 2 opens on the save page and goes back to the game after it |
+| `0x8007014E` | `g_PauseClosing` | `D_8007014E` | `titles/spyro3/core/game_options.cpp` | nonzero while the menu closes |
 | `0x8007020E` | `g_SecondStart` | `D_8007020E` | `titles/spyro3/core/loader_checksum.cpp` | Second range: one byte a step, then the end mark stage 7 waits for. |
 | `0x80070260` | `g_DrawMotionMeshes` | `D_80070260` | `titles/spyro3/render/render_facts.h` |  |
 | `0x80070610` | `g_DrawMotionTrails` | `D_80070610` | `titles/spyro3/render/render_facts.h` |  |
