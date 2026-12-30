@@ -35,6 +35,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | address | added as | was | port file | meaning |
 |---|---|---|---|---|
 | `0x800142AC` | `ApplyCameraOption` | `func_800142AC` | `titles/spyro3/core/game_options.cpp` | sets the camera's axis word from the option |
+| `0x800144B4` | `CameraTargetUpdate` | `func_800144B4` | `titles/spyro3/core/runtime.cpp` | where the camera's mode wants it this tick; mode 7 is the look view and, in its substates 3 and 4, the aim, both by m_CameraAzimuthAdjustment and m_CameraElevationAdjustment; a mode it does not have goes to the level's own function at 0x80074304 |
 | `0x80017B7C` | `Effect` | `func_80017B7C` | `titles/spyro3/core/runtime.h` |  |
 | `0x8001C368` | `SkyFactsEntry` | `func_8001C368` | `titles/spyro3/render/render_facts.h` |  |
 | `0x8001C8C8` | `SkyWaveConsumer` | `func_8001C8C8` | `titles/spyro3/render/render_facts.h` |  |
@@ -62,6 +63,7 @@ The symbol map (`preparation/symbol_addrs.txt`) keeps the tree's names; ours ent
 | `0x80033C5C` | `RenderFactsMobyDeferredEntry` | `func_80033C5C` | `titles/spyro3/render/render_facts.h` | The walk's deferred buffer's drawer, the object pass's third call (8001EC94). |
 | `0x8003BB50` | `PlayUiSound` | `func_8003BB50` | `titles/spyro3/core/continue_menu.cpp` | UI sound (sound, 0, 0x80); the menus take the sound from the table 0x8006C654 |
 | `0x8003CDA0` | `SpyroDrawerEntry` | `func_8003CDA0` | `titles/spyro3/render/render_facts.h` |  |
+| `0x80041404` | `SpyroTurnBody` | `func_80041404` | `titles/spyro3/core/agent9_aim.cpp` | (angle) adds to the body's yaw and, on a slope, its tilt |
 | `0x800498C0` | `DeathFadeEnd` | `func_800498C0` | `titles/spyro3/core/runtime.cpp` | The end of a death's or level warp's fade: with the health below 0 it takes a life and starts the respawn, or the game over below 0 lives. |
 | `0x8004E664` | `DrawSectionFactsFlatten` | `func_8004E664` | `titles/spyro3/core/draw_section.h` |  |
 | `0x8004E758` | `RenderFactsOverlayLinkEntry` | `func_8004E758` | `titles/spyro3/render/render_facts.h` |  |
